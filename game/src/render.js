@@ -464,20 +464,19 @@ function drawUnits(ctx, game, t) {
     const pos = game.animPos.get(u.uid) || { x: u.x, y: u.y };
     const cx = BOARD_X + pos.x * TILE + 32;
     const cy = BOARD_Y + pos.y * TILE + 36;
+    // Thick base rings keep heroes and foes apart even at thumbnail size.
+    ctx.strokeStyle = u.side === "hero" ? "rgba(255,244,214,0.95)" : "rgba(122,18,12,0.95)";
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.ellipse(cx, cy + 23, 21, 7, 0, 0, Math.PI * 2); ctx.stroke();
     if (active && u.uid === active.uid && !state.over) {
-      ctx.strokeStyle = EMBER;
-      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = "#ffe27a";
+      ctx.lineWidth = 4;
       ctx.beginPath();
-      ctx.ellipse(cx, cy + 22, 24 + Math.sin(t / 260) * 2.5, 8, 0, 0, Math.PI * 2);
+      ctx.ellipse(cx, cy + 23, 26 + Math.sin(t / 260) * 2.5, 9, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
-    if (u.side === "enemy") {
-      ctx.strokeStyle = "rgba(224,90,74,0.75)";
-      ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.ellipse(cx, cy + 22, 20, 6.5, 0, 0, Math.PI * 2); ctx.stroke();
-    }
     const flash = game.flashes.get(u.uid);
-    drawUnitFigure(ctx, u, cx, cy, 1, t);
+    drawUnitFigure(ctx, u, cx, cy, 1.14, t);
     if (flash && flash > 0) {
       ctx.fillStyle = `rgba(255,240,220,${Math.min(0.75, flash)})`;
       ctx.beginPath(); ctx.ellipse(cx, cy - 4, 20, 27, 0, 0, Math.PI * 2); ctx.fill();
@@ -571,7 +570,7 @@ function drawPanel(ctx, game, t) {
       ["Hit chance", `${f.hit}%`],
       ["Damage", `${f.damage}${f.kills ? "  — lethal" : ""}`],
       ["Critical", `${f.critChance}% for ${f.critDamage}`],
-      ["Counter", f.counter ? `${f.counter.hit}% for ${f.counter.damage}${f.counter.kills ? " — lethal" : ""}` : "none"],
+      ["Counter", f.counter ? `${f.counter.hit}% for ${f.counter.damage}${f.counter.kills ? " — lethal" : ""}` : f.kills ? "none — target dies first" : "none — out of reach"],
     ];
     for (const [label, value] of rows) {
       statLine(ctx, label, value, x, y);
@@ -679,7 +678,7 @@ function drawHeader(ctx, game) {
   text(ctx, state.map.objective, BOARD_X + 232, 66, 15.5, FOAM, 550);
   const tideNext = [3, 6].find((r) => r > state.round);
   const pill = `Round ${state.round} · par ${state.map.par}` +
-    (tideNext ? ` · tide rises round ${tideNext}` : " · tide at its height");
+    (tideNext ? ` · tide floods in ${tideNext - state.round} round${tideNext - state.round === 1 ? "" : "s"}` : " · tide at its height");
   ctx.font = "700 15px Segoe UI, system-ui, sans-serif";
   const w = ctx.measureText(pill).width + 30;
   ctx.fillStyle = PANEL;

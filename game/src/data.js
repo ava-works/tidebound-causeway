@@ -75,7 +75,7 @@ export const CLASSES = {
   captain: {
     name: "Captain Vane", side: "enemy", hp: 40, move: 4, range: [1, 1], damage: 11, armor: 2, speed: 5,
     color: "#c94f42", dark: "#6e241c", weapon: "Tidebrand sabre",
-    ability: { name: "Rally the Drowned", cooldown: 4, blurb: "Heals nearby allies for 8. His presence adds +2 damage to adjacent allies." },
+    ability: { name: "Rally the Drowned", cooldown: 4, blurb: "Heals nearby allies for 8. His presence adds +1 damage to adjacent allies." },
     blurb: "The Hollow Tide made flesh. Break him and the causeway holds.",
   },
 };
@@ -92,7 +92,7 @@ export const HEROES = [
 export const MAPS = [
   {
     id: "lantern-steps",
-    title: "Map 1 · The Lantern Steps",
+    title: "Map 1/3 · The Lantern Steps",
     objective: "Defeat the Hollow Tide raiding party.",
     par: 7,
     rows: [
@@ -117,7 +117,7 @@ export const MAPS = [
   },
   {
     id: "reed-channels",
-    title: "Map 2 · The Reed Channels",
+    title: "Map 2/3 · The Reed Channels",
     objective: "Break Captain Vane's vanguard — defeat every foe.",
     par: 8,
     rows: [
@@ -143,7 +143,7 @@ export const MAPS = [
   },
   {
     id: "beacon-shrine",
-    title: "Map 3 · The Beacon Shrine",
+    title: "Map 3/3 · The Beacon Shrine",
     objective: "Defeat Captain Vane at the shrine. The tide will not wait.",
     par: 9,
     rows: [

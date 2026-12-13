@@ -185,12 +185,12 @@ export function forecast(state, attacker, target, depth = 0) {
   hit = Math.max(35, Math.min(98, hit));
 
   let damage = a.damage;
-  if (attacker.weakened > 0) damage -= 4;
-  if (aHeight > tHeight) damage += 2;
-  if (target.marked > 0) damage += 4;
+  if (attacker.weakened > 0) { damage -= 4; reasons.push("weakened -4"); }
+  if (aHeight > tHeight) { damage += 2; reasons.push("high stone +2"); }
+  if (target.marked > 0) { damage += 4; reasons.push("flare mark +4"); }
   if (attacker.side === "enemy") {
     const captain = state.units.find((u) => u.alive && u.classId === "captain" && u.uid !== attacker.uid);
-    if (captain && manhattan(captain, attacker) === 1) damage += 2;
+    if (captain && manhattan(captain, attacker) === 1) { damage += 1; reasons.push("Vane's aura +1"); }
   }
   if (attacker.classId === "skitter" && flankers > 0) damage += 5;
   damage = Math.max(1, damage - CLASSES[target.classId].armor);
