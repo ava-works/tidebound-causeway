@@ -1,0 +1,50 @@
+/* Hallmark stamp: genre playful · theme custom dusk-causeway · signature initiative queue over a flooding grid */
+:root {
+  --ink: #10151d;
+  --deep: #0a2e35;
+  --sea: #14555c;
+  --foam: #cfe8dd;
+  --sand: #e8d9b0;
+  --ember: #e08a3c;
+  --blood: #c94f42;
+  --paper: #f4ecd8;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-body);
+}
+#stage { position: relative; width: min(1280px, 100vw); }
+#board {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1280 / 800;
+  background: var(--deep);
+  outline: none;
+  cursor: pointer;
+}
+#board:focus-visible { box-shadow: 0 0 0 3px var(--ember); }
+#fallback {
+  position: absolute;
+  inset: auto 24px 18px 24px;
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--ink);
+  border: 1px solid var(--sea);
+  color: var(--foam);
+  font-size: 15px;
+  line-height: 1.5;
+}
+body.ready #fallback { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
